@@ -1,0 +1,39 @@
+
+name: Build Abira Music APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'project-source.zip'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract project
+        run: |
+          unzip -o project-source.zip -d project
+          ls -la project
+
+      - name: Build APK
+        working-directory: project
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abira-Music-APK
+          path: project/app/build/outputs/apk/debug/*.apk
