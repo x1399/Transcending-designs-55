@@ -5,8 +5,12 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Abira-Music-One-Upload.zip'
-
+      - 'Abira-Music-One-Upload.zip' 
+      name: Extract upload package
+  run: |
+    unzip -o Abira-Music-One-Upload.zip -d upload
+    unzip -o upload/Abira-Music-One-Upload/project-source.zip -d project
+    ls -la project 
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,11 +24,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Extract upload package
-        run: |
-          unzip -o Abira-Music-One-Upload.zip -d upload
-          unzip -o upload/project-source.zip -d project
 
       - name: Build APK
         working-directory: project
